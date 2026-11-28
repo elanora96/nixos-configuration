@@ -16,6 +16,13 @@ let
     syncthing = lib.removePrefix "127.0.0.1:" config.services.syncthing.guiAddress;
     # keep-sorted end
   };
+  internalTLD = "internal";
+  notableHosts = [
+    "openwrt"
+    "archerc7"
+    "ps5"
+  ];
+  notableHostAttrs = lib.genAttrs notableHosts (hostname: "http://${hostname}.${internalTLD}");
 in
 {
   options.homelab = {
@@ -87,10 +94,13 @@ in
               unproxiedLinks = lib.mapAttrsToList (
                 name: port:
                 let
-                  url = "http://inanna.internal:${toString port}";
+                  url = "http://inanna.${internalTLD}:${toString port}";
                 in
                 "<a href=\"${url}/\">${name} (${url})</a>"
               ) unproxiedServiceNamePort;
+              notableHostsLinks = lib.mapAttrsToList (
+                hostname: url: "<a href=\"${url}/\">${hostname} (${url})</a>"
+              ) notableHostAttrs;
               toListItems = x: "<li>${builtins.concatStringsSep "</li><li>" x}</li>";
             in
             {
@@ -203,6 +213,10 @@ in
                   <p><i>Not all of these are available outside the host</i></p>
                   <ul>
                     ${toListItems unproxiedLinks}
+                  </ul>
+                  <h3>Notable Hosts</h3>
+                  <ul>
+                    ${toListItems notableHostsLinks}
                   </ul>
                 </body>
                 </html>
