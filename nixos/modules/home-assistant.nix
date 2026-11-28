@@ -1,5 +1,7 @@
-_:
+{ config, ... }:
 let
+  inherit (config) homelab;
+  HA_DOMAIN = "home-assistant.${homelab.domain}";
   homekit = {
     TCPPort = 21063;
     UDPPort = 5353;
@@ -7,10 +9,7 @@ let
 in
 {
   networking.firewall = {
-    allowedTCPPorts = [
-      8123
-      homekit.TCPPort
-    ];
+    allowedTCPPorts = [ homekit.TCPPort ];
     allowedUDPPorts = [ homekit.UDPPort ];
   };
 
@@ -41,6 +40,19 @@ in
           pyhap = "DEBUG";
         };
       };
+    };
+  };
+
+  services.nginx.virtualHosts."${HA_DOMAIN}" = {
+    forceSSL = true;
+    useACMEHost = homelab.domain;
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:${toString 8123}";
+      proxyWebsockets = true;
+      recommendedProxySettings = true;
+      extraConfig = ''
+        client_max_body_size 512M;
+      '';
     };
   };
 }
