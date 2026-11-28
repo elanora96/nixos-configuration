@@ -49,13 +49,12 @@ in
     inherit package;
     enable = true;
     settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
-      "LFM2.5-8B-A1B" = {
-        hf-repo = "unsloth/LFM2.5-8B-A1B-GGUF";
-        hf-file = "LFM2.5-8B-A1B-UD-Q4_K_XL.gguf";
-        alias = "unsloth/LFM2.5-8B-A1B-GGUF";
-        temp = "0.2";
-        repeat-penalty = "1.05";
-        top-k = "80";
+      "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB" = {
+        hf-repo = "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF";
+        hf-file = "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf";
+        alias = "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF";
+        temp = "1.0";
+        top-p = "0.95";
       };
       "Qwen3.8-27B-GGUF" = {
         hf-repo = "unsloth/Qwen3.8-27B-GGUF";
