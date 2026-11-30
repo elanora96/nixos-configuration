@@ -12,6 +12,7 @@
       audacious
       hunspell
       hunspellDicts.en_US
+      iloader
       kdePackages.filelight
       kdePackages.partitionmanager
       lagrange-tui
