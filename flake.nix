@@ -54,7 +54,6 @@
       url = "github:Mic92/direnv-instant";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     # Declarative media server configuration manager for NixOS
@@ -86,7 +85,6 @@
       url = "github:numtide/llm-agents.nix";
       # Don't follow nixpkgs so cache can be used
       inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     # Portable file server with accelerated resumable uploads, dedup, WebDAV, SFTP, FTP, TFTP, zeroconf, media indexer, thumbnails++ all in one file
